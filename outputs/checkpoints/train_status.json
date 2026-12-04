@@ -1,0 +1,10 @@
+{
+  "model_type": "wgan",
+  "epoch": 3,
+  "num_epochs": 3,
+  "mean_g_loss": 1.645244047542413,
+  "mean_adv_loss": 0.6737403829892477,
+  "elapsed_sec": 239.25,
+  "best_rmse": null,
+  "best_corr": null
+}

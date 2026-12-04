@@ -1,0 +1,19 @@
+tas:
+  min: 245.3214111328125
+  max: 301.95440673828125
+  units: K
+  display_units: degC
+  long_name: Near-Surface Air Temperature
+pr:
+  min: 0.0
+  max: 0.00013535037578549236
+  units: kg m-2 s-1
+  display_units: mm_per_day
+  long_name: Precipitation Flux
+_spatial:
+  lat_range:
+  - -90.0
+  - 90.0
+  lon_range:
+  - 0.0
+  - 360.0

@@ -1,0 +1,90 @@
+# ClimateSynth Master Configuration
+# Supports both Conditional WGAN-GP (wgan) and Conditional Spectral-Norm GAN (gan).
+
+data:
+  raw_dir: "data/raw"                # CMIP6 .nc files
+  processed_dir: "data/processed"    # normalized tensors & norm_stats.yaml
+  variables: ["tas", "pr"]           # near-surface air temp, precipitation
+  spatial_size: [64, 64]             # H x W grid size after regridding
+  lat_range: [-90.0, 90.0]           # default latitude bounds (degrees)
+  lon_range: [0.0, 360.0]            # default longitude bounds (degrees)
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  variable_metadata:
+    tas:
+      long_name: "Near-Surface Air Temperature"
+      units: "K"
+      display_units: "degC"
+      default_min: 225.0
+      default_max: 315.0
+      cmap: "RdBu_r"
+    pr:
+      long_name: "Precipitation Flux"
+      units: "kg m-2 s-1"
+      display_units: "mm_per_day"
+      default_min: 0.0
+      default_max: 0.00035
+      cmap: "YlGnBu"
+
+model:
+  architecture: "both"               # "wgan", "gan", or "both"
+  latent_dim: 96
+  generator_base_channels: 32
+  critic_base_channels: 32
+  num_channels: 2                    # matches len(data.variables)
+  num_classes: 12                    # calendar months (0-11)
+  embed_dim: 24                      # conditioning embedding dimension
+  use_attention: true                # SAGAN self-attention at 16x16
+  use_residual: true                 # residual upsampling/downsampling blocks
+
+train:
+  batch_size: 32
+  num_epochs: 60
+  use_amp: true                      # mixed precision (FP16) on CUDA for 2-3x speedup
+  cache_in_memory: true              # preload small/medium datasets into device/RAM to avoid DataLoader overhead
+  num_workers: 0                     # 0 recommended on Windows; >0 for large out-of-core datasets
+  ema_decay: 0.999
+
+  # WGAN-GP specific hyperparameters
+  wgan:
+    critic_iters_per_gen_iter: 2     # fast & stable with spectral norm + lazy GP
+    gp_every: 4                      # lazy gradient penalty interval (scales lambda automatically)
+    gradient_penalty_lambda: 10.0
+    lr_g: 0.0002
+    lr_c: 0.0003
+    beta1: 0.0
+    beta2: 0.9
+
+  # Standard Conditional GAN (Hinge / BCE + Spectral Norm + lazy R1) hyperparameters
+  gan:
+    loss_type: "hinge"               # "hinge" (SAGAN/BigGAN) or "bce" (non-saturating DCGAN)
+    d_iters_per_g_iter: 1
+    r1_gamma: 0.5                    # lazy R1 gradient penalty weight (0 to disable)
+    r1_every: 16                     # compute R1 every N steps for fast training
+    lr_g: 0.0002
+    lr_d: 0.0003
+    beta1: 0.0
+    beta2: 0.999
+
+  early_stopping:
+    enabled: true
+    patience: 5
+    min_delta: 0.001
+    val_samples: 200
+
+  checkpoint_every: 10
+  log_every: 25
+  device: "cuda"
+  seed: 42
+
+export:
+  csv_mode: "both"                   # "summary", "grid", "both", or "none"
+  grid_stride: 2                     # spatial stride for grid CSV (1 = full HxW, 2 = every 2nd cell)
+  max_grid_samples: 250              # cap samples in grid CSV when generating huge batches (summary CSV always has all)
+  include_physical_units: true
+
+paths:
+  checkpoint_dir: "outputs/checkpoints"
+  generated_dir: "outputs/generated_samples"
+  figures_dir: "outputs/figures"

@@ -1,0 +1,256 @@
+{
+  "model_architecture": "WGAN-GP",
+  "variables": [
+    "tas",
+    "pr"
+  ],
+  "num_samples": 240,
+  "spatial_shape": [
+    64,
+    64
+  ],
+  "summary_columns": [
+    {
+      "column": "sample_id",
+      "represents": "Zero-based index of generated synthetic sample",
+      "units": "index",
+      "variable": "metadata"
+    },
+    {
+      "column": "model_architecture",
+      "represents": "Generative model architecture used (GAN or WGAN-GP)",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "month_index_0_to_11",
+      "represents": "Conditioned calendar month index (0=Jan .. 11=Dec)",
+      "units": "month_idx",
+      "variable": "metadata"
+    },
+    {
+      "column": "month_name",
+      "represents": "Conditioned calendar month name",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "season",
+      "represents": "Meteorological season (DJF, MAM, JJA, SON)",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_mean_degC",
+      "represents": "Near-Surface Air Temperature (tas): Spatial mean across grid",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_std_degC",
+      "represents": "Near-Surface Air Temperature (tas): Spatial standard deviation across grid",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_min_degC",
+      "represents": "Near-Surface Air Temperature (tas): Spatial minimum across grid",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_p05_degC",
+      "represents": "Near-Surface Air Temperature (tas): 5th spatial percentile",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_median_degC",
+      "represents": "Near-Surface Air Temperature (tas): 50th spatial percentile (median)",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_p95_degC",
+      "represents": "Near-Surface Air Temperature (tas): 95th spatial percentile",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_p99_degC",
+      "represents": "Near-Surface Air Temperature (tas): 99th spatial percentile (extreme)",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_max_degC",
+      "represents": "Near-Surface Air Temperature (tas): Spatial maximum across grid",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_mean_normalized_minus1_to_1",
+      "represents": "Near-Surface Air Temperature (tas): Normalized spatial mean in [-1, 1]",
+      "units": "normalized [-1, 1]",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_spatial_morans_i",
+      "represents": "Near-Surface Air Temperature (tas): Rook Moran's I spatial autocorrelation",
+      "units": "dimensionless [-1, 1]",
+      "variable": "tas"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_mean_mm_per_day",
+      "represents": "Precipitation Flux (pr): Spatial mean across grid",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_std_mm_per_day",
+      "represents": "Precipitation Flux (pr): Spatial standard deviation across grid",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_min_mm_per_day",
+      "represents": "Precipitation Flux (pr): Spatial minimum across grid",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_p05_mm_per_day",
+      "represents": "Precipitation Flux (pr): 5th spatial percentile",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_median_mm_per_day",
+      "represents": "Precipitation Flux (pr): 50th spatial percentile (median)",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_p95_mm_per_day",
+      "represents": "Precipitation Flux (pr): 95th spatial percentile",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_p99_mm_per_day",
+      "represents": "Precipitation Flux (pr): 99th spatial percentile (extreme)",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_max_mm_per_day",
+      "represents": "Precipitation Flux (pr): Spatial maximum across grid",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_mean_normalized_minus1_to_1",
+      "represents": "Precipitation Flux (pr): Normalized spatial mean in [-1, 1]",
+      "units": "normalized [-1, 1]",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_spatial_morans_i",
+      "represents": "Precipitation Flux (pr): Rook Moran's I spatial autocorrelation",
+      "units": "dimensionless [-1, 1]",
+      "variable": "pr"
+    }
+  ],
+  "grid_columns": [
+    {
+      "column": "sample_id",
+      "represents": "Zero-based index of generated synthetic sample",
+      "units": "index",
+      "variable": "metadata"
+    },
+    {
+      "column": "model_architecture",
+      "represents": "Generative model architecture used (GAN or WGAN-GP)",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "month_index_0_to_11",
+      "represents": "Conditioned calendar month index (0=Jan .. 11=Dec)",
+      "units": "month_idx",
+      "variable": "metadata"
+    },
+    {
+      "column": "month_name",
+      "represents": "Conditioned calendar month name",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "season",
+      "represents": "Meteorological season (DJF, MAM, JJA, SON)",
+      "units": "category",
+      "variable": "metadata"
+    },
+    {
+      "column": "grid_row",
+      "represents": "Spatial grid latitude index (0-based)",
+      "units": "pixel_y",
+      "variable": "spatial"
+    },
+    {
+      "column": "grid_col",
+      "represents": "Spatial grid longitude index (0-based)",
+      "units": "pixel_x",
+      "variable": "spatial"
+    },
+    {
+      "column": "latitude_deg",
+      "represents": "Grid cell latitude coordinate in degrees",
+      "units": "degrees_north",
+      "variable": "spatial"
+    },
+    {
+      "column": "longitude_deg",
+      "represents": "Grid cell longitude coordinate in degrees",
+      "units": "degrees_east",
+      "variable": "spatial"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_k",
+      "represents": "Near-Surface Air Temperature (tas) physical grid value",
+      "units": "K",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_degC",
+      "represents": "Near-Surface Air Temperature (tas) converted to degrees Celsius",
+      "units": "degrees Celsius",
+      "variable": "tas"
+    },
+    {
+      "column": "tas_near_surface_air_temperature_normalized_minus1_to_1",
+      "represents": "Near-Surface Air Temperature (tas) raw generator output in [-1, 1]",
+      "units": "normalized [-1, 1]",
+      "variable": "tas"
+    },
+    {
+      "column": "pr_precipitation_flux_kg_m_2_s_1",
+      "represents": "Precipitation Flux (pr) physical grid value",
+      "units": "kg m-2 s-1",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_mm_per_day",
+      "represents": "Precipitation Flux (pr) converted to millimeters per day",
+      "units": "millimeters per day",
+      "variable": "pr"
+    },
+    {
+      "column": "pr_precipitation_flux_normalized_minus1_to_1",
+      "represents": "Precipitation Flux (pr) raw generator output in [-1, 1]",
+      "units": "normalized [-1, 1]",
+      "variable": "pr"
+    }
+  ]
+}

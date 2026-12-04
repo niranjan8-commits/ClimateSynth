@@ -1,0 +1,72 @@
+{
+  "gan": {
+    "model_type": "gan",
+    "epochs_completed": 3,
+    "early_stopped": false,
+    "elapsed_sec": 142.65,
+    "best_epoch": 3,
+    "best_rmse": 0.3802,
+    "best_corr": 0.7965,
+    "best_checkpoint": "outputs/checkpoints\\gan_best.pt",
+    "final_checkpoint": "outputs/checkpoints\\gan_final.pt",
+    "test_metrics": {
+      "overall_rmse": 0.23301081359386444,
+      "overall_pearson_corr": 0.9239627122879028,
+      "variables": {
+        "tas": {
+          "rmse": 0.2144128829240799,
+          "pearson_corr": 0.8997052907943726,
+          "wasserstein_distance": 0.03780116420908033,
+          "morans_i_generated": 0.983667876995096,
+          "morans_i_real": 0.9766935122109861,
+          "morans_i_diff": 0.006974364784109843
+        },
+        "pr": {
+          "rmse": 0.25023025274276733,
+          "pearson_corr": 0.8871951103210449,
+          "wasserstein_distance": 0.04190712262268696,
+          "morans_i_generated": 0.9920555364037968,
+          "morans_i_real": 0.9889008412432638,
+          "morans_i_diff": 0.0031546951605330165
+        }
+      }
+    },
+    "final_g_loss": 0.1652,
+    "final_adv_loss": 1.8817
+  },
+  "wgan": {
+    "model_type": "wgan",
+    "epochs_completed": 3,
+    "early_stopped": false,
+    "elapsed_sec": 240.85,
+    "best_epoch": 3,
+    "best_rmse": 0.4642,
+    "best_corr": 0.6959,
+    "best_checkpoint": "outputs/checkpoints\\wgan_best.pt",
+    "final_checkpoint": "outputs/checkpoints\\wgan_final.pt",
+    "test_metrics": {
+      "overall_rmse": 0.46245065331459045,
+      "overall_pearson_corr": 0.7049239873886108,
+      "variables": {
+        "tas": {
+          "rmse": 0.42708510160446167,
+          "pearson_corr": 0.6051236987113953,
+          "wasserstein_distance": 0.1909588455022897,
+          "morans_i_generated": 0.9490011147877713,
+          "morans_i_real": 0.9766935122109861,
+          "morans_i_diff": 0.027692397423214832
+        },
+        "pr": {
+          "rmse": 0.49529746174812317,
+          "pearson_corr": 0.5025749206542969,
+          "wasserstein_distance": 0.14838036715691247,
+          "morans_i_generated": 0.9807062123473398,
+          "morans_i_real": 0.9889008412432638,
+          "morans_i_diff": 0.008194628895924039
+        }
+      }
+    },
+    "final_g_loss": -3.4152,
+    "final_adv_loss": 1.8347
+  }
+}
